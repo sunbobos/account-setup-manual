@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모 2026.12.9 현장 점검</title>
+<style>
+  :root{
+    --paper:#fbf8f1;
+    --line:#dfe6ef;
+    --ink:#1b2a4a;
+    --ink-soft:#5a6a86;
+    --accent:#1f4e9c;
+    --check:#2f7a3e;
+    --edge:#e3dccb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15181f;
+      --line:#262c38;
+      --ink:#e7ecf5;
+      --ink-soft:#9aa7bd;
+      --accent:#7fa9ee;
+      --check:#6ec07f;
+      --edge:#2a303c;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard, system-ui, -apple-system, sans-serif;
+    line-height:1.65;
+    padding:28px 20px calc(48px + env(safe-area-inset-bottom));
+  }
+  .sheet{max-width:640px;margin:0 auto}
+  .head{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:18px;
+  }
+  .head .kicker{
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  h1{
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:26px;
+    font-weight:400;
+    margin:6px 0 2px;
+  }
+  .date{color:var(--ink-soft);font-size:14px}
+  ol.items{list-style:none;margin:0;padding:0}
+  ol.items li{
+    display:grid;
+    grid-template-columns:34px 1fr;
+    gap:2px 8px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .no{
+    font-family:JetBrains Mono, monospace;
+    font-size:13px;
+    color:var(--accent);
+    padding-top:3px;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    width:28px;height:28px;line-height:26px;
+  }
+  .txt{font-size:16.5px}
+  .txt b{color:var(--accent)}
+  .sub{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  li.done .no{color:var(--check);border-color:var(--check)}
+  li.done .no::after{content:"✓";margin-left:-1px}
+  li.done .no span{display:none}
+  .tick{
+    display:inline-block;font-size:12px;color:var(--check);
+    border:1px solid var(--check);border-radius:4px;
+    padding:0 5px;margin-left:6px;vertical-align:2px;
+  }
+  .note{
+    margin-top:22px;padding:14px 16px;
+    border-left:3px solid var(--accent);
+    background:rgba(31,78,156,.06);
+    font-size:13.5px;color:var(--ink-soft);
+    border-radius:0 8px 8px 0;
+  }
+  .foot{margin-top:26px;font-size:12.5px;color:var(--ink-soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <div class="kicker">Memo</div>
+    <h1>현장 점검 메모</h1>
+    <div class="date">2026년 12월 9일</div>
+  </div>
+
+  <ol class="items">
+    <li class="done"><span class="no"><span>1</span></span><span class="txt"><b>AMF</b> : 400A 3상 / 500A 2상<span class="sub">전원 + 커넥터</span></span></li>
+    <li><span class="no"><span>2</span></span><span class="txt">덕트 → 배관<span class="sub">현장 확인 필요</span></span></li>
+    <li class="done"><span class="no"><span>3</span></span><span class="txt"><b>KI</b> → 수배전반 750A<span class="sub">3상 750A</span></span></li>
+    <li class="done"><span class="no"><span>4</span></span><span class="txt">소방 수배전</span></li>
+    <li><span class="no"><span>5</span></span><span class="txt"><b>NTP</b> 상전원 + 발전기</span></li>
+    <li><span class="no"><span>6</span></span><span class="txt">(수) 3상 4선 750A<span class="sub">수전 설비 기준</span></span></li>
+    <li><span class="no"><span>7</span></span><span class="txt">지아 7500</span></li>
+    <li><span class="no"><span>8</span></span><span class="txt">서아 2차</span></li>
+    <li><span class="no"><span>9</span></span><span class="txt">메인분전반 → 분전반 <b>1대</b></span></li>
+    <li><span class="no"><span>10</span></span><span class="txt">전기도면 수정</span></li>
+    <li><span class="no"><span>11</span></span><span class="txt">센서 UPS · 등 샤프트 → 전기도면<span class="sub">현장 확인 필요</span></span></li>
+    <li><span class="no"><span>12</span></span><span class="txt">이베이 – 구속</span></li>
+    <li class="done"><span class="no"><span>13</span></span><span class="txt">기가비트</span></li>
+  </ol>
+
+  <div class="note">
+    손글씨 원본을 그대로 옮긴 것이라, ②번과 ⑪번은 글씨가 겹쳐 확실치 않습니다. 다르면 알려 주세요.
+  </div>
+
+  <div class="foot">원본: 2026.12.9 수기 메모</div>
+</div>
+</body>
+</html>
