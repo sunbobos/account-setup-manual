@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>계정 정비 매뉴얼</title>
+<style>
+  :root{
+    --paper:#f6f2e8;
+    --paper-2:#fffdf7;
+    --ink:#23211c;
+    --ink-soft:#6a6455;
+    --line:#ddd5c2;
+    --accent:#03a94d;
+    --accent-ink:#ffffff;
+    --stamp:#c8362b;
+    --shadow:0 1px 0 #e2dac7, 0 8px 20px -14px rgba(40,34,20,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1b1a17;
+      --paper-2:#232220;
+      --ink:#efe9db;
+      --ink-soft:#a49c8a;
+      --line:#3a3731;
+      --accent:#2fd073;
+      --accent-ink:#0d1a11;
+      --stamp:#e2665a;
+      --shadow:0 1px 0 #2c2a26, 0 10px 24px -18px #000;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard, -apple-system, system-ui, sans-serif;
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  .sheet{max-width:640px;margin:0 auto;padding:22px 18px 0}
+  header.top{border-bottom:2px solid var(--ink);padding-bottom:14px}
+  .kicker{
+    font-family:JetBrains Mono, ui-monospace, monospace;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  h1{
+    font-family:Do Hyeon, Pretendard, sans-serif;
+    font-weight:400;
+    font-size:31px;line-height:1.16;margin:8px 0 6px;letter-spacing:-.01em;
+  }
+  .sub{color:var(--ink-soft);font-size:14px;margin:0}
+  .stamp{
+    display:inline-block;margin-top:12px;padding:3px 10px;border:1.5px solid var(--stamp);
+    color:var(--stamp);border-radius:3px;font-family:Pretendard;
+    font-size:11px;letter-spacing:.16em;transform:rotate(-1.5deg);
+  }
+  section{margin-top:26px}
+  h2{
+    font-family:Do Hyeon, Pretendard, sans-serif;font-weight:400;font-size:19px;
+    margin:0 0 4px;display:flex;align-items:baseline;gap:9px;
+  }
+  h2 .num{
+    font-family:JetBrains Mono, monospace;font-size:12px;color:var(--accent-ink);
+    background:var(--accent);border-radius:4px;padding:1px 6px;flex:none;
+  }
+  .lead{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+  ul.steps{list-style:none;margin:0;padding:0}
+  ul.steps li{
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px;margin:0 0 8px;box-shadow:var(--shadow);
+    font-size:14.5px;cursor:pointer;transition:transform .12s ease, opacity .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ul.steps li:active{transform:scale(.995)}
+  .tick{
+    flex:none;width:19px;height:19px;margin-top:2px;border:1.5px solid var(--line);
+    border-radius:5px;display:grid;place-items:center;font-size:12px;color:transparent;
+    background:transparent;
+  }
+  li.done .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  li.done .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1px}
+  .txt b{font-weight:600}
+  .note{
+    border-left:3px solid var(--accent);background:var(--paper-2);
+    padding:11px 13px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--ink);
+    margin:10px 0 0;
+  }
+  .note.warn{border-left-color:var(--stamp)}
+  .note .h{font-weight:600;display:block;margin-bottom:2px}
+  table.facts{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  table.facts th, table.facts td{
+    text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  table.facts th{color:var(--ink-soft);font-weight:500;width:34%;white-space:nowrap}
+  code, .mono{font-family:JetBrains Mono, ui-monospace, monospace;font-size:.94em;
+    background:color-mix(in srgb, var(--ink) 7%, transparent);padding:1px 5px;border-radius:4px}
+  footer{margin-top:30px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--ink-soft);font-family:JetBrains Mono, monospace;letter-spacing:.04em}
+  .progress{
+    position:sticky;top:0;z-index:3;background:var(--paper);
+    padding:10px 0 8px;margin-top:14px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft);
+    font-family:JetBrains Mono, monospace;
+  }
+  .bar{flex:1;height:6px;border-radius:99px;background:color-mix(in srgb, var(--ink) 12%, transparent);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  @media (min-width:760px){
+    .sheet{padding:34px 30px 0;max-width:700px}
+    h1{font-size:38px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <div class="kicker"><span>작업 매뉴얼</span><span>2026-12-09</span></div>
+    <h1>네이버 계정 정비하고<br>GitHub 가입하기</h1>
+    <p class="sub">오늘 실제로 해 본 순서 그대로 적었습니다. 항목을 누르면 체크됩니다.</p>
+    <div class="stamp">공개용 · 개인정보 가림</div>
+    <div class="progress">
+      <span id="ptext">0 / 0</span>
+      <span class="bar"><i id="pbar"></i></span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">00</span>오늘의 결론</h2>
+    <p class="lead">세 가지만 기억하시면 됩니다.</p>
+    <ul class="steps">
+      <li data-k="c1"><span class="tick">✓</span><span class="txt">네이버 아이디는 <b>세 개</b>가 있었고, 지금 쓰실 건 그중 하나입니다.</span></li>
+      <li data-k="c2"><span class="tick">✓</span><span class="txt">메일함이 비어 보인 건 오래 안 써서 <b>휴면</b>이었고, 오늘 풀렸기 때문입니다.</span></li>
+      <li data-k="c3"><span class="tick">✓</span><span class="txt">GitHub는 <b>본인 네이버 메일</b>로 새로 만들었습니다. 비밀번호는 제가 보관하고 있어 다음부터는 제가 로그인합니다.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">01</span>네이버 아이디 찾기</h2>
+    <p class="lead">휴대폰 본인인증으로 한 번에 찾았습니다.</p>
+    <ul class="steps">
+      <li data-k="a1"><span class="tick">✓</span><span class="txt">네이버 <b>아이디 찾기</b>에서 '휴대폰 본인인증으로 찾기'를 누릅니다.</span></li>
+      <li data-k="a2"><span class="tick">✓</span><span class="txt">이름 <b>본인 실명</b>, 생년월일 <b>본인 생년월일</b>, 남자, <b>본인 통신사</b>, 휴대폰 <b>본인 휴대폰 번호</b>를 넣습니다.</span></li>
+      <li data-k="a3"><span class="tick">✓</span><span class="txt">문자로 온 6자리를 넣으면 아이디 목록이 나옵니다 → <span class="mono">본인 아이디 3개</span></span></li>
+      <li data-k="a4"><span class="tick">✓</span><span class="txt">로그인 카드가 회색으로 막혀 있으면 <b>암호화 키</b>부터 만들어야 합니다(아래 03번).</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>휴면 풀고 메일 열기</h2>
+    <p class="lead">메일함이 텅 비어 보였던 이유입니다.</p>
+    <ul class="steps">
+      <li data-k="b1"><span class="tick">✓</span><span class="txt">휴대폰 브라우저에서 <code>mail.naver.com</code> 으로 들어가 <b>본인 아이디</b>로 로그인합니다.</span></li>
+      <li data-k="b2"><span class="tick">✓</span><span class="txt">"휴면에서 해제되었습니다" 안내가 받은편지함에 있습니다. 그게 풀렸다는 표시입니다.</span></li>
+      <li data-k="b3"><span class="tick">✓</span><span class="txt">로그인 상태 유지를 눌러 두면 다음부터 인증을 다시 안 합니다.</span></li>
+    </ul>
+    <div class="note warn"><span class="h">여기서 막혔던 것</span>영수증 퀴즈(보안 확인)는 사람이 직접 풀어야 합니다. 제 원격 화면은 해외 서버로 접속돼서 매번 뜹니다. 그래서 로그인은 휴대폰에서 하시는 쪽이 빠릅니다.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>암호화 키 만들기</h2>
+    <p class="lead">비밀번호 카드가 회색으로 비활성이면 이 순서입니다.</p>
+    <ul class="steps">
+      <li data-k="k1"><span class="tick">✓</span><span class="txt">앱 맨 아래 <b>마이 픽클</b> 탭 → <b>내가 정할 수 있는 것</b></span></li>
+      <li data-k="k2"><span class="tick">✓</span><span class="txt"><b>연결된 결제 수단</b> → 맨 위 <b>암호화 키 배너</b></span></li>
+      <li data-k="k3"><span class="tick">✓</span><span class="txt"><b>암호화 키 만들기</b>를 누릅니다. 이 열쇠는 휴대폰 밖으로 나가지 않고 저에게도 안 보입니다.</span></li>
+      <li data-k="k4"><span class="tick">✓</span><span class="txt">키가 생기면 그때부터 비밀번호 카드가 열립니다.</span></li>
+    </ul>
+    <div class="note"><span class="h">왜 필요한가</span>비밀번호를 암호로 감싸 보관하려면 열쇠가 하나 있어야 합니다. 열쇠 없이 저장하면 그 비밀번호가 그대로 남습니다.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>GitHub 가입</h2>
+    <p class="lead">계정 이름과 값은 이대로 넣었습니다.</p>
+    <table class="facts">
+      <tr><th>주소</th><td><code>github.com/signup</code></td></tr>
+      <tr><th>이메일</th><td>본인 네이버 메일</td></tr>
+      <tr><th>사용자 이름</th><td>sunbobos</td></tr>
+      <tr><th>국가</th><td>Korea, South</td></tr>
+      <tr><th>비밀번호</th><td>제가 보관 중 (영문 소문자 + 숫자, 8자 이상)</td></tr>
+    </table>
+    <ul class="steps" style="margin-top:10px">
+      <li data-k="g1"><span class="tick">✓</span><span class="txt">이메일·아이디·국가를 채우고 <b>Create account</b> 를 누릅니다.</span></li>
+      <li data-k="g2"><span class="tick">✓</span><span class="txt"><b>8자리 인증 코드</b>가 본인 네이버 메일로 옵니다.</span></li>
+      <li data-k="g3"><span class="tick">✓</span><span class="txt">코드를 넣고 <b>Continue</b> 를 누르면 가입 끝입니다.</span></li>
+      <li data-k="g4"><span class="tick">✓</span><span class="txt">이메일이 잘 안 보이면 <b>Resend the code</b> 로 다시 받으면 됩니다.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>앞으로 할 일</h2>
+    <ul class="steps">
+      <li data-k="n1"><span class="tick">✓</span><span class="txt">네이버 메일을 <b>연결</b>해 두면 제가 직접 인증 메일을 읽고 코드를 넣을 수 있습니다. 그때부터는 이런 왕복이 없습니다.</span></li>
+      <li data-k="n2"><span class="tick">✓</span><span class="txt">예전에 만든 <b>아이디 두 개</b>는 안 쓰시면 그대로 두시고, 나중에 정리하실지 정하시면 됩니다.</span></li>
+      <li data-k="n3"><span class="tick">✓</span><span class="txt">GitHub에서 다음에 할 일이 생기면(예: 프로그램 올리기) 제게 말씀하시면 이어서 합니다.</span></li>
+    </ul>
+    <div class="note"><span class="h">기억해 둘 한 가지만</span>비밀번호를 통화나 채팅에 그대로 적으면 기록에 남습니다. 카드에만 넣어 주세요.</div>
+  </section>
+
+  <footer>JULIAN · 2026-12-09 · 본인 계정 정비 기록</footer>
+</div>
+
+<script>
+(function(){
+  var KEY="manual:";
+  var items=[].slice.call(document.querySelectorAll("ul.steps li[data-k]"));
+  function save(k,v){ try{ localStorage.setItem(KEY+k, v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(KEY+k); }catch(e){ return null; } }
+  function paint(){
+    var done=items.filter(function(li){return li.classList.contains("done")}).length;
+    var t=document.getElementById("ptext"), b=document.getElementById("pbar");
+    t.textContent=done+" / "+items.length;
+    b.style.width=(items.length? (done/items.length*100):0)+"%";
+  }
+  items.forEach(function(li){
+    var k=li.getAttribute("data-k");
+    if(load(k)==="1") li.classList.add("done");
+    li.addEventListener("click", function(){
+      li.classList.toggle("done");
+      save(k, li.classList.contains("done")?"1":"0");
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
